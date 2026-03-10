@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Create a new student
+POST {{baseUrl}}/api/students
+Content-Type: {{contentType}}
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com"
+}
+
+### List all students
+GET {{baseUrl}}/api/students
+
+### Get a student by ID
+# Set the student id here (replace 1 if needed)
+@id = 1
+GET {{baseUrl}}/api/students/{{id}}
+
+### Update a student (replace {{id}})
+PUT {{baseUrl}}/api/students/{{id}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Jane A. Doe",
+  "email": "jane.adams@example.com"
+}
+
+### Delete a student (replace {{id}})
+DELETE {{baseUrl}}/api/students/{{id}}
+
+### Verify deletion (should return 404 if deleted)
+GET {{baseUrl}}/api/students/{{id}}
+
+### Create a new order
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "productName": "Laptop",
+  "quantity": 2
+}
+
+### List all orders
+GET {{baseUrl}}/api/orders
+
+### Get an order by ID
+@orderId = 1
+GET {{baseUrl}}/api/orders/{{orderId}}
+
+### Update an order
+PUT {{baseUrl}}/api/orders/{{orderId}}
+Content-Type: {{contentType}}
+
+{
+  "productName": "Gaming Laptop",
+  "quantity": 1
+}
+
+### Delete an order
+DELETE {{baseUrl}}/api/orders/{{orderId}}
